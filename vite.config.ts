@@ -1,5 +1,4 @@
 import tailwindcss from '@tailwindcss/vite';
-import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
@@ -17,25 +16,5 @@ export default defineConfig({
 		sourcemap: false,
 		assetsInlineLimit: 2048
 	},
-	plugins: [
-		tailwindcss(),
-		sveltekit({
-			compilerOptions: {
-				runes: ({ filename }) =>
-					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
-			},
-			adapter: adapter({
-				pages: 'build',
-				assets: 'build',
-				fallback: undefined,
-				precompress: false,
-				strict: true
-			}),
-			extensions: ['.svelte'],
-			prerender: {
-				handleUnseenRoutes: 'ignore',
-				origin: 'https://stanislav-smirnov.tech'
-			}
-		})
-	]
+	plugins: [tailwindcss(), sveltekit()]
 });
