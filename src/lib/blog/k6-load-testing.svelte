@@ -67,6 +67,21 @@
 ];`}
 </CodeBlock>
 
+<CodeBlock filename="k6/main.js" lang="js">
+{`import http from 'k6/http';
+import { sleep } from 'k6';
+
+export const options = {
+  iterations: 10,
+};
+
+export default function () {
+  http.get('https://quickpizza.grafana.com');
+
+  sleep(1);
+}`}
+</CodeBlock>
+
 <p>
 	На каждом шаге виртуальный пользователь выбирает действие по весу, делает запрос и ждёт небольшую
 	паузу (<code>0.5–2</code> секунды). Так нагрузка получается ближе к поведению людей, а не к

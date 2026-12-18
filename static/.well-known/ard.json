@@ -1,0 +1,11 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:stanislav-smirnov.tech:service:web-development",
+      "displayName": "Станислав Смирнов — Разработка онлайн-магазинов и CRM-систем",
+      "description": "Разработка интернет-магазинов, CRM-систем и админ-панелей для малого и среднего бизнеса. 5 лет опыта, работа напрямую без менеджеров.",
+      "type": "application/ard+json",
+      "url": "https://stanislav-smirnov.tech/"
+    }
+  ]
+}

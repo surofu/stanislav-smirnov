@@ -67,7 +67,7 @@
 		{/if}
 		<span class="text-xs text-secondary-light" class:ml-auto={!filename}>{lang}</span>
 
-		<button
+		<!-- <button
 				type="button"
 				onclick={copyCode}
 				class="ml-auto flex items-center gap-1 rounded-md px-2 py-1 text-xs text-secondary transition-colors hover:bg-primary hover:text-primary-inverse"
@@ -90,7 +90,7 @@
 				</svg>
 				Копировать
 			{/if}
-		</button>
+		</button> -->
 	</div>
 
 	<pre class="overflow-x-auto p-4 text-sm"><code class="language-{lang}">{@html highlighted}</code
