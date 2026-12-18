@@ -5,9 +5,9 @@
 </script>
 
 <Seo
-		title="Разработка онлайн-магазинов и CRM-систем"
-		description="Разработка интернет-магазинов и CRM-систем. Без посредников — от заявки до запуска."
-		keywords="разработка интернет-магазина, CRM-система под ключ, автоматизация учёта заказов, веб-разработчик для бизнеса, сайт на заказ, каталог товаров и приём онлайн-оплаты"
+	title="Разработка онлайн-магазинов и CRM-систем"
+	description="Разработка интернет-магазинов и CRM-систем. Без посредников — от заявки до запуска."
+	keywords="разработка интернет-магазина, CRM-система под ключ, автоматизация учёта заказов, веб-разработчик для бизнеса, сайт на заказ, каталог товаров и приём онлайн-оплаты"
 />
 
 <section class="relative grid grid-cols-1 items-center gap-10 md:grid-cols-[1fr_auto] md:gap-16">
@@ -31,11 +31,23 @@
 		</div>
 	</div>
 	<div class="order-1 flex justify-center md:order-2 md:justify-end">
-		<img
-			class="h-52 w-52 rounded-full border border-slate-200 object-cover shadow-md md:h-64 md:w-64 dark:border-slate-700"
-			src="/images/avatar.avif"
-			alt="Аватар Stanislav Smirnov"
-		/>
+		<picture>
+			<source
+				type="image/avif"
+				srcset="/images/avatar-254.avif 254w, /images/avatar-508.avif 508w"
+				sizes="(min-width: 768px) 256px, 208px"
+			/>
+			<img
+				class="h-52 w-52 rounded-full object-cover shadow-md md:h-64 md:w-64"
+				src="/images/avatar-254.jpg"
+				srcset="/images/avatar-254.jpg 254w, /images/avatar-508.jpg 508w"
+				sizes="(min-width: 768px) 256px, 208px"
+				width="254"
+				height="254"
+				alt="Аватар Stanislav Smirnov"
+				fetchpriority="high"
+			/>
+		</picture>
 	</div>
 </section>
 

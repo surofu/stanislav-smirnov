@@ -14,7 +14,7 @@
         title,
         description,
         keywords = 'веб-разработчик, разработка интернет-магазинов, CRM-система на заказ, автоматизация бизнеса, SvelteKit, сайт под ключ для малого бизнеса, Станислав Смирнов',
-        image = '/images/avatar.avif',
+        image = '/images/avatar-original.jpg',
         type = 'website'
     }: Props = $props();
 

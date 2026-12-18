@@ -15,11 +15,11 @@ async function walk(dir) {
 				removeComments: true,
 				minifyCSS: true,
 				minifyJS: true,
-				removeAttributeQuotes: true
+				removeAttributeQuotes: false
 			});
 			await writeFile(p, min);
 		}
 	}
 }
 
-walk(DIR);
+await walk(DIR);
