@@ -8,7 +8,6 @@
         date: '2025-02-20',
         published: true,
         category: 'shop',
-        link: 'https://exporteru.com',
         stack: ['Java', 'Spring Boot', 'PostgreSQL', 'NextJs'],
         keywords: ['B2B площадка оптовой торговли', 'маркетплейс стройматериалов', 'мультиязычный сайт', 'личный кабинет продавца и покупателя'],
     };
