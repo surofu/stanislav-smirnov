@@ -13,6 +13,7 @@
 
 	/* secondary */
 	--color-secondary: #4b5563;
+	--color-secondary-bg: #eff0f2;
 	--color-secondary-light: #9ca3af;
 	--color-secondary-dark: #1f2937;
 
@@ -42,6 +43,7 @@
 	--color-primary-bg: oklch(0.171 0.019 274.524);
 	--color-primary-inverse: oklch(12.9% 0.042 264.695);
 	--color-secondary: #9ca3af;
+	--color-secondary-bg: #1f212c;
 	--color-secondary-light: #6b7280;
 	--color-secondary-dark: #d1d5db;
 	--color-accent: oklch(69.6% 0.145 163.225);
@@ -86,6 +88,21 @@ body, footer {
 	max-width: 750px;
 	margin: 0 auto;
 	min-width: 0;
+}
+
+p > code {
+	display: inline-block;
+	font-family: 'JetBrains Mono', 'Fira Code', monospace;
+	font-size: 0.875rem;
+	line-height: 1.7;
+	font-weight: normal;
+	background-color: var(--color-secondary-bg);
+	border-radius: 4px;
+	padding: 2px 8px;
+}
+
+p code::before, p code::after {
+	display: none;
 }
 
 .tag {

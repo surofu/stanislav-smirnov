@@ -26,7 +26,7 @@
     <a href={resolve('/blog')} class="text-sm text-secondary transition-colors hover:text-accent">
         ← Все посты
     </a>
-    <header class="mt-5">
+    <header class="my-5">
         <span class="text-xs text-secondary-light">{formatter.format(new Date(meta.date))}</span>
         <h1 class="mt-3 text-2xl font-semibold text-primary sm:text-3xl">{meta.title}</h1>
         <p class="mt-3 text-base text-secondary">{meta.description}</p>
