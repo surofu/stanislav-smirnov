@@ -22,7 +22,7 @@
         type="article"
 />
 
-<article>
+<article class="app-article-container">
     <a href={resolve('/blog')} class="text-sm text-secondary transition-colors hover:text-accent">
         ← Все посты
     </a>

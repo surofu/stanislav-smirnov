@@ -26,7 +26,7 @@
 	{#if data.posts.length === 0}
 		<p class="mt-12 text-secondary">Пока нет ни одного поста — загляните позже.</p>
 	{:else}
-		<ul class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+		<ul class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
 			{#each data.posts as post (post.slug)}
 				<li>
 					<a

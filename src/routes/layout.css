@@ -81,6 +81,13 @@ body, footer {
 	min-width: 0;
 }
 
+.app-article-container {
+	width: 100%;
+	max-width: 750px;
+	margin: 0 auto;
+	min-width: 0;
+}
+
 .tag {
 	@apply rounded-full border border-slate-200 dark:border-slate-700 bg-primary-bg px-6 py-1 shadow-md;
 }
