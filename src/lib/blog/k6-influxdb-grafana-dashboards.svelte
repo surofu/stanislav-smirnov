@@ -4,8 +4,8 @@
 	import type { PostMeta } from '$lib/types';
 
 	export const metadata: PostMeta = {
-		title: 'Строю дашборды результатов нагрузочного тестирования',
-		description: 'Сделал первый дашборд Grafana + InfluxDB + K6, вот что получилось',
+		title: 'Прикрутил Grafana к k6: от одного графика до дашборда',
+		description: 'Из теста в терминале получил графики, на которых видно, где API начинает тормозить',
 		image: 'k6-influxdb-grafana-dashboards/preview.avif',
 		tags: ['K6', 'Grafana', 'InfluxDB', 'Нагрузочное тестирование'],
 		keywords: [
@@ -99,6 +99,8 @@ unzip influxdb-13.2.0.linux_amd64.zip -d influxdb-plugin`}
 
 <h2>Настройка Grafana</h2>
 
+<h3>Проброс порта по SSH</h3>
+
 <p>Панель Grafana я не открывал наружу, а пробросил порт по SSH:</p>
 
 <CodeBlock filename="Terminal" lang="bash">
@@ -111,16 +113,18 @@ unzip influxdb-13.2.0.linux_amd64.zip -d influxdb-plugin`}
 </p>
 
 <PostImage
-	src="/images/blog/k6-influxdb-grafana-dashboards/grafana-login.avif"
+	src="/images/blog/k6-influxdb-grafana-dashboards/001_grafana-login.avif"
 	alt="Страница входа в Grafana"
 	caption="Grafana после проброса порта по SSH"
 />
 
 <PostImage
-	src="/images/blog/k6-influxdb-grafana-dashboards/grafana-welcome.avif"
+	src="/images/blog/k6-influxdb-grafana-dashboards/002_grafana-welcome.avif"
 	alt="Стартовый экран Grafana"
 	caption="Стартовый экран после первого входа"
 />
+
+<h3>Подключение источника данных</h3>
 
 <p>
 	Дальше подключаем InfluxDB как источник данных: <code
@@ -129,19 +133,21 @@ unzip influxdb-13.2.0.linux_amd64.zip -d influxdb-plugin`}
 </p>
 
 <PostImage
-	src="/images/blog/k6-influxdb-grafana-dashboards/grafana-influxdb-datasource.avif"
+	src="/images/blog/k6-influxdb-grafana-dashboards/003_grafana-influxdb-datasource.avif"
 	alt="Выбор InfluxDB в списке источников данных Grafana"
 	caption="Добавление источника данных InfluxDB"
 />
 
 <PostImage
-	src="/images/blog/k6-influxdb-grafana-dashboards/grafana-influxdb-config.avif"
+	src="/images/blog/k6-influxdb-grafana-dashboards/004_grafana-influxdb-config.avif"
 	alt="Настройка подключения InfluxDB в Grafana"
 	caption="URL, база k6 и токен администратора"
 	aspectRatio="599/941"
 />
 
 <h2>Сборка k6 с поддержкой InfluxDB v3</h2>
+
+<h3>Установка xk6</h3>
 
 <p>
 	Чтобы k6 умел писать метрики в InfluxDB, обычного бинарника недостаточно — нужен билд с
@@ -155,6 +161,8 @@ unzip influxdb-13.2.0.linux_amd64.zip -d influxdb-plugin`}
 export PATH=$(go env GOPATH)/bin:$PATH`}
 </CodeBlock>
 
+<h3>Сборка бинарника</h3>
+
 <p>Затем собираем k6:</p>
 
 <CodeBlock filename="Terminal" lang="bash">
@@ -167,6 +175,8 @@ export PATH=$(go env GOPATH)/bin:$PATH`}
 </p>
 
 <h2>Тестовый запуск</h2>
+
+<h3>Сценарий для проверки</h3>
 
 <p>
 	Для проверки достаточно небольшого сценария. Он просто ходит в каталог постов и проверяет, что API
@@ -201,6 +211,8 @@ export default function () {
 }`}
 </CodeBlock>
 
+<h3>Отправка метрик в InfluxDB</h3>
+
 <p>Перед запуском передаём параметры подключения к InfluxDB через переменные окружения:</p>
 
 <CodeBlock filename="Terminal" lang="bash">
@@ -212,13 +224,15 @@ export K6_INFLUXDB_ADDR=http://localhost:8181
 </CodeBlock>
 
 <PostImage
-	src="/images/blog/k6-influxdb-grafana-dashboards/k6-run-terminal.avif"
+	src="/images/blog/k6-influxdb-grafana-dashboards/005_k6-run-terminal.avif"
 	alt="Вывод k6 в терминале при запуске с output в InfluxDB"
 	caption="k6 выполняет тест и отправляет метрики в InfluxDB"
 	aspectRatio="763/384"
 />
 
 <h2>Первый дашборд</h2>
+
+<h3>Запрос в Explore</h3>
 
 <p>
 	Когда данные появились в базе, можно собрать первую панель. В Grafana я открыл
@@ -227,10 +241,12 @@ export K6_INFLUXDB_ADDR=http://localhost:8181
 </p>
 
 <PostImage
-	src="/images/blog/k6-influxdb-grafana-dashboards/grafana-explore-query.avif"
+	src="/images/blog/k6-influxdb-grafana-dashboards/006_grafana-explore-query.avif"
 	alt="Запрос метрики http_req_duration в Grafana Explore"
 	caption="Проверка данных в Explore перед созданием дашборда"
 />
+
+<h3>Настройка панели</h3>
 
 <p>
 	Из Explore панель добавляется кнопкой <code>Add → Add to dashboard</code>. Я назвал запрос
@@ -245,7 +261,7 @@ export K6_INFLUXDB_ADDR=http://localhost:8181
 </ul>
 
 <PostImage
-	src="/images/blog/k6-influxdb-grafana-dashboards/grafana-panel-settings.avif"
+	src="/images/blog/k6-influxdb-grafana-dashboards/007_grafana-panel-settings.avif"
 	alt="Настройки панели Grafana с единицами измерения и порогами"
 	caption="Настройка единиц измерения и порогов для панели"
 />
@@ -253,16 +269,114 @@ export K6_INFLUXDB_ADDR=http://localhost:8181
 <h2>Итого</h2>
 
 <p>
-	В итоге получился рабочий контур наблюдения за нагрузочными тестами:
+	В итоге получился рабочий контур наблюдения за нагрузочными тестами: k6 гоняет сценарий, InfluxDB
+	складывает метрики, а Grafana показывает, что происходило во время прогона. Уже на таком простом
+	графике видно гораздо больше, чем в одном summary в конце теста.
 </p>
 
 <PostImage
-	src="/images/blog/k6-influxdb-grafana-dashboards/grafana-dashboard.avif"
+	src="/images/blog/k6-influxdb-grafana-dashboards/008_grafana-dashboard.avif"
 	alt="Готовый дашборд Grafana с графиком длительности HTTP-запросов"
-	caption="Готовый дашборд HTTP Request Duration (ms)"
+	caption="Первый самодельный дашборд HTTP Request Duration (ms)"
+/>
+
+<h2>Обновление: подключил готовый дашборд</h2>
+
+<p>
+	Собирать панели руками полезно хотя бы один раз — так лучше понимаешь, откуда берутся цифры и что
+	именно рисует Grafana. Но когда хочется быстро посмотреть на тест под разными углами, собирать всё
+	с нуля уже лениво. Поэтому следующим шагом я взял готовый дашборд и подогнал его под свою связку.
+</p>
+
+<h3>Скачал дашборд и поправил JSON</h3>
+
+<p>
+	За основу взял дашборд из <a
+		href="https://habr.com/ru/articles/1027558/"
+		target="_blank"
+		rel="noopener noreferrer">статьи на Хабре</a
+	>. Скачал его в формате JSON — дальше его можно импортировать в Grafana.
+</p>
+
+<PostImage
+	src="/images/blog/k6-influxdb-grafana-dashboards/009_Скачиваю дашборд в формате JSON.avif"
+	alt="Скачивание готового дашборда k6 для Grafana в формате JSON"
+	caption="Скачал готовый дашборд в формате JSON"
 />
 
 <p>
-	Дальше буду разбирать больше метрик, собирать в дашборды под разные метрики.
-	Также разберу как еще можно строить графики без запуска единого контейнера и html отчеты.
+	Сразу после импорта он у меня не завёлся. Пришлось немного пройтись по JSON напильником. Первое,
+	что сломалось, — интервалы. В дашборде встречались значения вроде <code>&gt;1s</code>, и Grafana с
+	ними не подружилась. Я просто заменил их на <code>1s</code>.
+</p>
+
+<PostImage
+	src="/images/blog/k6-influxdb-grafana-dashboards/010_Изменяю интервал.avif"
+	alt="Замена интервала >1s на 1s в JSON дашборда"
+	caption="Меняю проблемный интервал >1s на 1s"
+/>
+
+<p>
+	Второй момент — источник данных. В готовом дашборде он был завязан на переменную
+	<code>{"${DS_K6}"}</code>, а у меня источник уже настроен отдельно. Поэтому я подставил свой uid
+	источника данных прямо в JSON.
+</p>
+
+<PostImage
+	src="/images/blog/k6-influxdb-grafana-dashboards/011_Проставляю источник данных.avif"
+	alt="Замена переменной источника данных DS_K6 на uid своего источника в Grafana"
+	caption="Подставляю uid своего источника данных вместо DS_K6"
+/>
+
+<PostImage
+	src="/images/blog/k6-influxdb-grafana-dashboards/012_Проставляю источник данных.avif"
+	alt="Повторная замена идентификатора источника данных в JSON дашборда"
+	caption="Прошёлся по всем местам, где использовался старый источник"
+/>
+
+<h3>Импорт и доводка запросов</h3>
+
+<p>
+	После этого дашборд наконец импортнулся нормально.
+</p>
+
+<PostImage
+	src="/images/blog/k6-influxdb-grafana-dashboards/013_импорт дашборда.avif"
+	alt="Окно импорта дашборда в Grafana"
+	caption="Импортирую исправленный JSON в Grafana"
+/>
+
+<PostImage
+	src="/images/blog/k6-influxdb-grafana-dashboards/014_импорт дашборда.avif"
+	alt="Настройки импорта дашборда в Grafana перед подтверждением"
+	caption="Проверяю настройки перед импортом"
+/>
+
+<p>
+	Но и на этом сюрпризы не закончились. После импорта часть панелей была пустой, поэтому я прошёлся
+	по запросам и поправил SQL вручную. Заодно удалил переменную <code>$Measurment</code> — она тут
+	только мешалась.
+</p>
+
+<PostImage
+	src="/images/blog/k6-influxdb-grafana-dashboards/015_После импорта.avif"
+	alt="Дашборд Grafana сразу после импорта с пустыми или некорректными панелями"
+	caption="Сразу после импорта дашборд выглядел так — ещё нужно было допилить запросы"
+/>
+
+<p>
+	Зато после небольшой ручной доводки всё ожило. Вместо одной панели у меня появился нормальный
+	дашборд с несколькими графиками: видно и нагрузку, и ответы, и как API ведёт себя по ходу теста.
+</p>
+
+<PostImage
+	src="/images/blog/k6-influxdb-grafana-dashboards/016_результат.avif"
+	alt="Готовый импортированный дашборд Grafana с несколькими панелями по метрикам k6"
+	caption="Результат после правок SQL и чистки переменных"
+/>
+
+<p>
+	Вывод простой: готовые дашборды экономят время, но редко встают идеально с первого раза. Иногда
+	быстрее пару минут поправить JSON и запросы, чем собирать десять панелей руками. А дальше уже можно
+	спокойно разбираться с метриками и настраивать дашборд под свои сценарии.
 </p>

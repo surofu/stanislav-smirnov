@@ -6,22 +6,22 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-	/* primary — основной цвет текста */
-	--color-primary: oklch(12.9% 0.042 264.695); /* slate-900 */
-	--color-primary-bg: oklch(100% 0 255); /* white */
-	--color-primary-inverse: oklch(98.4% 0.003 247.858); /* slate-50 — для инверсных элементов */
 
-	/* secondary */
+	--color-primary: oklch(12.9% 0.042 264.695);
+	--color-primary-bg: oklch(100% 0 255);
+	--color-primary-inverse: oklch(98.4% 0.003 247.858);
+
+
 	--color-secondary: #4b5563;
 	--color-secondary-bg: #eff0f2;
 	--color-secondary-light: #9ca3af;
 	--color-secondary-dark: #1f2937;
 
-	/* accent */
-	--color-accent: oklch(0.528 0.141 150.861); /* 	--color-accent: oklch(0.43 0.08 160.44); */
+
+	--color-accent: oklch(0.528 0.141 150.861);
 	--color-accent-2: oklch(54% 0.130 164);
 
-	/* code — цвета для подсветки кода */
+
 	--color-code-bg: oklch(96% 0.01 260);
 	--color-code-text: oklch(12.9% 0.042 264.695);
 	--color-code-border: oklch(86% 0.02 260);
@@ -55,6 +55,21 @@
 	color-scheme: dark;
 }
 
+html {
+	scroll-behavior: smooth;
+	scrollbar-gutter: stable;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+.prose :is(h2, h3) {
+	scroll-margin-top: 4.5rem;
+}
+
 body {
 	background-color: var(--bg-color);
 	color: var(--text-color);
@@ -64,7 +79,7 @@ body {
 }
 
 body, footer {
-    transition: background-color 0.2s ease, color 0.2s ease;
+	transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 
@@ -111,16 +126,16 @@ p code::before, p code::after {
 
 .app-button-primary {
 	@apply inline-flex items-center justify-center rounded-full bg-accent px-6 py-2.5
-		text-sm font-medium text-primary-inverse shadow-md
-		transition-all duration-150 ease-out
-		 hover:-translate-y-1
-		focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary-bg;
+	text-sm font-medium text-primary-inverse shadow-md
+	transition-all duration-150 ease-out
+	hover:-translate-y-1
+	focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary-bg;
 }
 
 .app-button {
 	@apply inline-flex items-center justify-center rounded-full border border-slate-200 dark:border-slate-700
-		bg-primary-bg px-6 py-2.5 text-sm font-medium text-primary shadow-md
-		transition-all duration-150 ease-out
-		hover:-translate-y-1
-		focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary-bg;
+	bg-primary-bg px-6 py-2.5 text-sm font-medium text-primary shadow-md
+	transition-all duration-150 ease-out
+	hover:-translate-y-1
+	focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary-bg;
 }

@@ -22,7 +22,7 @@
 <div class="app-wrapper">
     <div class="app-container px-4 py-6 sm:p-8">
         <Navbar/>
-        <main class="py-16 h-full">
+        <main class="h-full pb-16 pt-11 sm:py-16">
             {@render children()}
         </main>
     </div>

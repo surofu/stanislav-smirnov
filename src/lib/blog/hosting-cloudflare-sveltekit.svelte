@@ -30,6 +30,8 @@
     адаптера:
 </p>
 
+<h3>Настройка adapter-static</h3>
+
 <CodeBlock filename="vite.config.ts" lang="ts">
     {`import adapter from '@sveltejs/adapter-static';
 
@@ -52,6 +54,8 @@ sveltekit({
 </p>
 
 <h2>Автодеплой за 24 секунды</h2>
+
+<h3>Подключение репозитория</h3>
 
 <p>
     Никакого отдельного CI — Cloudflare Pages подключается к GitHub-репозиторию нативно через
