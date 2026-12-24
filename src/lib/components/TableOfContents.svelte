@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { SvelteSet } from 'svelte/reactivity';
+	
 	interface TocItem {
 		id: string;
 		text: string;
@@ -35,7 +37,7 @@
 		if (!container || !key) return;
 
 		const headings = Array.from(container.querySelectorAll<HTMLElement>('h2, h3'));
-		const usedIds = new Set<string>();
+		const usedIds = new SvelteSet<string>();
 		const flat: TocItem[] = headings.map((el) => {
 			const text = (el.textContent ?? '').trim();
 			const base = slugify(text) || 'section';
@@ -79,7 +81,7 @@
 	});
 </script>
 
-<nav aria-label="Оглавление" class="text-sm">
+<nav aria-label="Оглавление" class="text-sm mt-12">
 	{#if !compact}
 		<p class="mb-3 text-xs font-semibold uppercase tracking-wider text-secondary-light">
 			Оглавление
