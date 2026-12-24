@@ -21,8 +21,6 @@
 		filename?: string;
 	} = $props();
 
-	// children рендерятся в скрытый узел только чтобы вытащить их как обычный текст —
-	// сам код Prism подсвечивает уже из этой строки, а не из DOM children.
 	let codeEl: HTMLElement;
 	let code = $state('');
 
@@ -32,20 +30,6 @@
 
 	const grammar = $derived(Prism.languages[lang]);
 	const highlighted = $derived(grammar ? Prism.highlight(code, grammar, lang) : code);
-
-	let copied = $state(false);
-	let copyTimeout: ReturnType<typeof setTimeout>;
-
-	async function copyCode() {
-		try {
-			await navigator.clipboard.writeText(code);
-			copied = true;
-			clearTimeout(copyTimeout);
-			copyTimeout = setTimeout(() => (copied = false), 2000);
-		} catch {
-			// clipboard API недоступен (напр. без HTTPS) — молча игнорируем
-		}
-	}
 </script>
 
 <div
@@ -66,31 +50,6 @@
 			<span>{filename}</span>
 		{/if}
 		<span class="text-xs text-secondary-light" class:ml-auto={!filename}>{lang}</span>
-
-		<!-- <button
-				type="button"
-				onclick={copyCode}
-				class="ml-auto flex items-center gap-1 rounded-md px-2 py-1 text-xs text-secondary transition-colors hover:bg-primary hover:text-primary-inverse"
-				class:ml-2={filename}
-				aria-label="Скопировать код"
-		>
-			{#if copied}
-				<svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-				</svg>
-				Скопировано
-			{:else}
-				<svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-					<path
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							stroke-width="2"
-							d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
-					/>
-				</svg>
-				Копировать
-			{/if}
-		</button> -->
 	</div>
 
 	<pre class="overflow-x-auto p-4 text-sm"><code class="language-{lang}">{@html highlighted}</code
@@ -112,7 +71,6 @@
 		line-height: 1.7;
 	}
 
-	/* токены Prism — цвета завязаны на существующие переменные проекта */
 	.code-block :global(.token.comment),
 	.code-block :global(.token.prolog),
 	.code-block :global(.token.doctype) {

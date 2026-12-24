@@ -172,7 +172,7 @@
 			const target = document.getElementById(id);
 			if (target) {
 				target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-				history.replaceState(null, '', `#${id}`);
+				history.replaceState(history.state, '', `#${id}`);
 			}
 			clearTimeout(scrollIdleTimer);
 			scrollIdleTimer = setTimeout(stopProgrammaticScroll, 120);

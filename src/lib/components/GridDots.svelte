@@ -1,26 +1,19 @@
 <script lang="ts">
     import {onMount} from 'svelte';
 
-    // ===== КОНФИГУРАЦИЯ =====
     const config = {
-        // Параметры магнита (притяжение к курсору)
-        magnetStrength: 0.16, // сила притяжения (0–1)
-        maxRadius: 150, // максимальное смещение точки от исходной позиции (px)
-        dotSpacing: 30, // расстояние между точками сетки
-        damping: 0.1, // скорость интерполяции (0–1), меньше = плавнее
-
-        // Цвета и градиент
-        baseColor: { r: 100, g: 100, b: 100, a: 0.3 }, // цвет точек в покое
-        hoverColor: { r: 16, g: 185, b: 129, a: 0.8 }, // цвет точек возле курсора
-        gradientRadius: 150, // радиус градиента от курсора
-
-        // Параметры волны при клике
-        waveRadius: 1600, // максимальный радиус распространения волны (px)
-        waveStrength: 80.0, // сила отталкивания (чем больше, тем сильнее разлетаются точки)
-        waveDuration: 0.7, // длительность волны (секунд)
-        waveColor: { r: 255, g: 0, b: 0, a: 1 }, // цвет волны (красный)
+        magnetStrength: 0.16,
+        maxRadius: 150,
+        dotSpacing: 30,
+        damping: 0.1,
+        baseColor: { r: 100, g: 100, b: 100, a: 0.3 },
+        hoverColor: { r: 16, g: 185, b: 129, a: 0.8 },
+        gradientRadius: 150,
+        waveRadius: 1600,
+        waveStrength: 80.0,
+        waveDuration: 0.7,
+        waveColor: { r: 255, g: 0, b: 0, a: 1 },
     };
-    // ==========================
 
     let canvas: HTMLCanvasElement;
     let ctx: CanvasRenderingContext2D;
@@ -39,7 +32,7 @@
         radius: number;
         maxRadius: number;
         strength: number;
-        progress: number; // 0..1
+        progress: number;
         color: typeof config.waveColor;
     };
     let waves: Wave[] = [];
@@ -133,7 +126,6 @@
 
         const { magnetStrength, maxRadius, damping, baseColor, hoverColor, gradientRadius } = config;
 
-        // Обновление волн
         for (let i = waves.length - 1; i >= 0; i--) {
             const wave = waves[i];
             wave.progress += delta / config.waveDuration;
@@ -143,12 +135,10 @@
             }
         }
 
-        // Обновление позиций точек (магнит + волны)
         for (const dot of dots) {
             let targetDx = 0;
             let targetDy = 0;
 
-            // Магнит
             if (isMouseOver) {
                 const dx = mouseX - dot.x0;
                 const dy = mouseY - dot.y0;
@@ -171,7 +161,6 @@
                 }
             }
 
-            // Волны (отталкивание)
             for (const wave of waves) {
                 const dx = dot.x0 - wave.cx;
                 const dy = dot.y0 - wave.cy;
@@ -191,7 +180,6 @@
             dot.dy += (targetDy - dot.dy) * damping;
         }
 
-        // Отрисовка
         ctx.clearRect(0, 0, width, height);
 
         for (const dot of dots) {
@@ -200,7 +188,6 @@
 
             let color = baseColor;
 
-            // Градиент от мыши
             if (isMouseOver) {
                 const dx = mouseX - x;
                 const dy = mouseY - y;
@@ -211,7 +198,6 @@
                 }
             }
 
-            // Влияние волн (поверх всего)
             let waveMix = 0;
             for (const wave of waves) {
                 const dx = x - wave.cx;

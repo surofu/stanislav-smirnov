@@ -63,18 +63,97 @@
 		}
 		items = tree;
 
+		let pendingHash = '';
+
 		function updateActive() {
-			let current = flat[0]?.id ?? '';
+			let current = '';
 			for (const item of flat) {
 				if (item.el.getBoundingClientRect().top <= 140) current = item.id;
 			}
-			activeId = current;
+			activeId = current || (flat[0]?.id ?? '');
+
+			if (pendingHash) {
+				if (current === pendingHash) pendingHash = '';
+				return;
+			}
+			if (compact) return;
+
+			const next = current ? `#${encodeURIComponent(current)}` : '';
+			if (window.location.hash !== next) {
+				history.replaceState(
+					history.state,
+					'',
+					window.location.pathname + window.location.search + next
+				);
+			}
+		}
+
+		let stopHashScroll: (() => void) | undefined;
+
+		if (!compact) {
+			let hash = '';
+			try {
+				hash = decodeURIComponent(window.location.hash.slice(1));
+			} catch {
+				hash = '';
+			}
+
+			if (hash && flat.some((item) => item.id === hash)) {
+				pendingHash = hash;
+				let stopped = false;
+				const images = Array.from(container.querySelectorAll('img'));
+				const onImageSettled = () => {
+					if (images.every((img) => img.complete)) {
+						requestAnimationFrame(() => {
+							if (!stopped) scrollToHash();
+						});
+					}
+				};
+				const scrollToHash = () => {
+					stop();
+					const el = document.getElementById(hash);
+					if (!el) return;
+					const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+					if (Math.abs(el.getBoundingClientRect().top - margin) >= 2) {
+						pendingHash = hash;
+						el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+					} else {
+						pendingHash = '';
+					}
+				};
+				const stop = () => {
+					if (stopped) return;
+					stopped = true;
+					pendingHash = '';
+					clearTimeout(timeout);
+					for (const img of images) {
+						img.removeEventListener('load', onImageSettled);
+						img.removeEventListener('error', onImageSettled);
+					}
+					window.removeEventListener('wheel', stop);
+					window.removeEventListener('touchstart', stop);
+					window.removeEventListener('keydown', stop);
+				};
+				const timeout = setTimeout(scrollToHash, 3000);
+
+				for (const img of images) {
+					img.loading = 'eager';
+					img.addEventListener('load', onImageSettled);
+					img.addEventListener('error', onImageSettled);
+				}
+				window.addEventListener('wheel', stop, { passive: true });
+				window.addEventListener('touchstart', stop, { passive: true });
+				window.addEventListener('keydown', stop);
+				onImageSettled();
+				stopHashScroll = stop;
+			}
 		}
 
 		updateActive();
 		window.addEventListener('scroll', updateActive, { passive: true });
 		window.addEventListener('resize', updateActive);
 		return () => {
+			stopHashScroll?.();
 			window.removeEventListener('scroll', updateActive);
 			window.removeEventListener('resize', updateActive);
 		};

@@ -10,7 +10,6 @@
 
 	let zoomed = $state(false);
 
-	// ratio as width/height number; null = no cap (natural size)
 	let ratio = $derived.by(() => {
 		if (aspectRatio === 'auto') return null;
 		const [w, h] = aspectRatio.split('/').map(Number);
