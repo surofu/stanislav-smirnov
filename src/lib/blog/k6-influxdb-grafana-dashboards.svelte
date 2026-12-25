@@ -382,3 +382,55 @@ export K6_INFLUXDB_ADDR=http://localhost:8181
 	быстрее пару минут поправить JSON и запросы, чем собирать десять панелей руками. А дальше уже можно
 	спокойно разбираться с метриками и настраивать дашборд под свои сценарии.
 </p>
+
+<h2>Источники и документация</h2>
+
+<ul>
+	<li>
+		<a href="https://habr.com/ru/articles/1027558/" target="_blank" rel="noopener noreferrer"
+			>Нагрузочное тестирование «на минималках»: визуализируем k6 через встроенные дашборды, ИИ и
+			Grafana</a
+		> — статья на Хабре, из которой взят готовый дашборд.
+	</li>
+	<li>
+		<a href="https://grafana.com/docs/k6/latest/" target="_blank" rel="noopener noreferrer"
+			>Официальная документация k6</a
+		>:
+		<a
+			href="https://grafana.com/docs/k6/latest/results-output/real-time/influxdb/"
+			target="_blank"
+			rel="noopener noreferrer">вывод метрик в InfluxDB</a
+		>,
+		<a
+			href="https://grafana.com/docs/k6/latest/extensions/"
+			target="_blank"
+			rel="noopener noreferrer">расширения и сборка через xk6</a
+		>.
+	</li>
+</ul>
+
+<h2>Быстрый запуск за 3 минуты</h2>
+
+<ul>
+	<li>
+		Клонируем готовый шаблон:
+		<a
+			href="https://github.com/surofu/k6-load-testing-starter"
+			target="_blank"
+			rel="noopener noreferrer">https://github.com/surofu/k6-load-testing-starter</a
+		>
+	</li>
+	<li>Поднимаем стенд одной командой: <code>docker compose up -d</code></li>
+	<li>Открываем <code>http://localhost:3000</code> (логин и пароль <code>admin</code>)</li>
+</ul>
+
+<p>
+	Чтобы запустить тест, подставьте свой сайт вместо <code>example.com</code>:
+</p>
+
+<CodeBlock filename="Terminal" lang="bash">
+	{`k6 run -e SITE=https://example.com \\
+	-e MODE=load \\
+	-o influxdb=http://localhost:8181/k6 \\
+	k6/script.js`}
+</CodeBlock>

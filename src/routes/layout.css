@@ -105,7 +105,7 @@ body, footer {
 	min-width: 0;
 }
 
-p > code {
+p code, li code {
 	display: inline-block;
 	font-family: 'JetBrains Mono', 'Fira Code', monospace;
 	font-size: 0.875rem;
@@ -116,7 +116,7 @@ p > code {
 	padding: 2px 8px;
 }
 
-p code::before, p code::after {
+p code::before, p code::after, li code::before, li code::after {
 	display: none;
 }
 
